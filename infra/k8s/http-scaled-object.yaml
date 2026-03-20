@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: calm-hugle-a7df15becf-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-e62fc3-coll-54e64fab2a12403fa0de9b401a20b02c/ # e.g. /infallible-naveen-... calm-hugle-a7df15becf/
+  scaleTargetRef:
+    name: calm-hugle-a7df15becf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: calm-hugle-a7df15becf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
